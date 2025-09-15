@@ -1,0 +1,154 @@
+:root{
+  --text:#222;
+  --muted:#777;
+  --line:rgba(0,0,0,.08);
+  --container:1200px;
+  --pill:#f6f7f9;
+}
+
+*{ box-sizing:border-box }
+body{ margin:0; font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial; color:var(--text) }
+
+/* 컨테이너 */
+.container{ max-width:var(--container); margin:0 auto; padding:0 20px }
+
+/* --- 상단 얇은 이미지 바 --- */
+.bh-topstrip{ margin: 30px; }
+.bh-topstrip img{ display:block; width:100%; height:24px; object-fit:cover }
+
+.bh-left{ margin-left:-300px; margin-bottom: 100px; }
+
+/* --- 로고/유틸 바 --- */
+.bh-bar{
+  height:200px;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+}
+.bh-logo img{ display:block; height:40px; width:auto; margin-top: 40px; }
+
+/* 오른쪽 유틸/아이콘 */
+.bh-right{
+  justify-self:end;
+  display:grid;
+  grid-template-rows:auto auto;    /* 1행=텍스트, 2행=아이콘 */
+  justify-items:end;
+  justify-content:end;
+  row-gap:35px;
+  column-gap:14px;
+  margin-right:-300px;
+  margin-bottom: 100px;
+}
+.bh-util, .bh-ask{ grid-row:1; }
+.bh-icon1{ grid-row:2; grid-column-start: 2; }
+.bh-icon2{ grid-row:2; grid-column-start: 3; }
+.bh-icon3{ grid-row:2; grid-column-start: 4; }
+
+/* 유틸 텍스트 */
+.bh-util{ text-decoration:none; color:var(--muted); font-size:13px; }
+.bh-util:hover{ color:var(--text) }
+
+/* ask */
+.bh-ask{ position:relative }
+.bh-ask-btn{
+  display:flex; align-items:center; gap:6px;
+  border:0; background:transparent; cursor:pointer;
+  color:var(--muted); font-size:13px; padding:4px 2px;
+}
+.bh-ask-btn:hover{ color:var(--text) }
+.bh-caret{ width:12px; height:12px; transition:transform .18s ease; opacity:.7 }
+.bh-caret.open{ transform:rotate(180deg) }
+
+/* ask 드롭다운 */
+.bh-ask-menu{
+  position:absolute; right:0; top:calc(100% + 8px);
+  background:#fff; border:1px solid #000;
+  box-shadow:0 12px 30px rgba(0,0,0,.08);
+  min-width:90px; padding:6px; z-index:30; text-align:center;
+}
+.bh-ask-item{
+  display:block; padding:9px 10px; border-radius:6px;
+  text-decoration:none; color:var(--text); font-size:13px;
+}
+.bh-ask-item:hover{ background:var(--pill) }
+
+/* 아이콘 이미지 공통 */
+.bh-right img{ width:20px; height:20px; display:block; object-fit:contain; opacity:.85; }
+.bh-right a:hover img{ opacity:1 }
+
+/* --- 메인 내비 --- */
+.bh-nav{ border-bottom:1px solid var(--line) }
+.bh-menu{
+  list-style:none; margin:0 auto; padding:0 20px; height:48px;
+  display:flex; align-items:center; justify-content:center; gap:26px;
+}
+.bh-item{ position:relative }
+.bh-link{ display:block; padding:8px 10px; font-size:13px; color:#444; text-decoration:none; }
+.bh-link:hover{ color:#000 }
+
+/* 드롭다운 */
+.bh-dropdown{
+  position:absolute;
+  left:50%; transform:translateX(-50%);
+  top:calc(100% + 4px);
+  min-width:120px; background:#fff; border:1px solid var(--line);
+  padding:8px;
+  opacity:0; pointer-events:none;
+  transition:opacity .18s ease, transform .18s ease;
+  text-align:center; z-index:20;
+}
+.bh-item:hover .bh-dropdown,
+.bh-dropdown:hover{ opacity:1; pointer-events:auto; }
+.bh-item::before{
+  content:""; position:absolute; left:0; right:0; top:100%;
+  height:6px;
+}
+.bh-drop-link{ display:block; padding:10px 14px; border-radius:8px; color:var(--text); text-decoration:none; font-size:13px; }
+.bh-drop-link:hover{ background:var(--pill) }
+.bh-item:hover::after{
+  content:""; position:absolute; left:50%; transform:translateX(-50%); top:100%;
+  width:44px; height:3px; background:#111; border-radius:2px;
+}
+
+/* ===========================
+   검색 오버레이 (기존 화면 위에 반투명 흰 배경)
+   =========================== */
+.bh-ol{
+  position:fixed; inset:0; z-index:999;     /* 헤더 위로 */
+  display:none;
+}
+.bh-ol.open{ display:block; }
+.bh-ol-bg{
+  position:absolute; inset:0;
+  background:rgba(255,255,255,.92);         /* 흰 투명 배경 */
+  backdrop-filter:saturate(120%) blur(2px); /* 약간의 블러(옵션) */
+}
+.bh-ol-center{
+  position:absolute; left:50%; top:50%;
+  transform:translate(-50%,-50%);
+  width:min(800px, 92vw);
+}
+/* 얇은 선 형태 input */
+.bh-ol-input{
+  width:min(520px, 86vw);
+  display:block; margin:0 auto;
+  border:0; border-bottom:2px solid #333;
+  background:transparent; outline:0;
+  font-size:20px; padding:10px 44px 12px 6px;
+  color:#222;
+}
+/* 돋보기 버튼을 선의 우측 끝에 붙임 */
+.bh-ol-btn{
+  position:absolute;
+  right:calc(50% - min(520px, 86vw)/2 + 4px);
+  top:50%; transform:translateY(-60%);
+  width:40px; height:40px; border:0; background:transparent; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+}
+.bh-ol-btn img{ width:22px; height:22px; opacity:.9 }
+
+@media (max-width: 960px){
+  .bh-bar{ grid-template-columns: 1fr auto 1fr; }
+  .bh-right{ row-gap:6px; column-gap:10px; margin-right:16px; }
+  .bh-menu{ gap:18px }
+}
